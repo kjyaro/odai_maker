@@ -1,4 +1,4 @@
-const CACHE_NAME = "odai-pwa-v2";
+const CACHE_NAME = "odai-pwa-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
@@ -25,7 +25,11 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
-  if (url.hostname.includes("generativelanguage.googleapis.com")) return;
+
+  // APIリクエストはキャッシュせずそのまま通信
+  if (url.hostname.includes("generativelanguage.googleapis.com")) {
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
