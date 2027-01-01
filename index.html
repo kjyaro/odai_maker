@@ -388,7 +388,7 @@
     const STORAGE_KEY_API = "odai_gemini_api_key";
     const STORAGE_KEY_HISTORY = "odai_recent_history";
     const MAX_HISTORY = 15;
-    const MODEL_NAME = "gemini-2.5-flash";
+    const MODEL_NAME = "gemini-3.5-flash-lite";
 
     const DIRECTIONS = [
       "具体的な名詞1語（身近なモノ、自然物、場所、道具など）",
@@ -459,6 +459,19 @@
         .trim();
     }
 
+    function extractInteractionText(data) {
+      if (typeof data?.output === "string") return data.output;
+      const outputs = Array.isArray(data?.outputs) ? data.outputs : [];
+      for (const item of outputs) {
+        if (typeof item?.text === "string" && item.text) return item.text;
+        if (Array.isArray(item?.content)) {
+          const textPart = item.content.find((p) => typeof p?.text === "string");
+          if (textPart?.text) return textPart.text;
+        }
+      }
+      return "";
+    }
+
     async function generatePrompt() {
       if (isLoading) return;
 
@@ -491,16 +504,16 @@
       ].join("\n");
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions";
         const res = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: instruction }] }],
-            generationConfig: {
-              temperature: 1.25,
-              maxOutputTokens: 32
-            }
+            model: MODEL_NAME,
+            input: instruction
           })
         });
 
@@ -516,7 +529,7 @@
         }
 
         const data = await res.json();
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const rawText = extractInteractionText(data);
         const word = sanitizeOutput(rawText);
 
         if (!word) {
@@ -548,7 +561,6 @@
         generateBtn.disabled = false;
       }
     }
-
     async function copyPrompt() {
       if (!currentPrompt) return;
       try {
