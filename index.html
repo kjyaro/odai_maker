@@ -461,6 +461,21 @@
     }
 
     function extractInteractionText(data) {
+      // 現在の Interactions API (steps スキーマ)
+      if (Array.isArray(data?.steps)) {
+        const modelSteps = data.steps.filter((s) => s?.type === "model_output");
+        const targetSteps = modelSteps.length > 0 ? modelSteps : data.steps;
+        for (let i = targetSteps.length - 1; i >= 0; i--) {
+          const content = targetSteps[i]?.content;
+          if (Array.isArray(content)) {
+            const textPart = content.find((p) => p?.type === "text" && typeof p?.text === "string")
+              || content.find((p) => typeof p?.text === "string");
+            if (textPart?.text) return textPart.text;
+          }
+        }
+      }
+
+      // 予備（旧形式互換）
       if (typeof data?.output === "string") return data.output;
       const outputs = Array.isArray(data?.outputs) ? data.outputs : [];
       for (const item of outputs) {
