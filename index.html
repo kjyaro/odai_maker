@@ -27,6 +27,7 @@
       --line: #E4DED5;
       --surface: #FFFFFF;
       --accent: #3F3B37;
+      --star: #B58B3D;
       --error: #A63A3A;
     }
 
@@ -51,11 +52,14 @@
       overflow: hidden;
     }
 
-    /* ヘッダー（設定ボタンのみ） */
+    /* ヘッダー */
     header {
       position: fixed;
       top: 0;
       right: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
       padding: calc(16px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) 16px;
       z-index: 10;
     }
@@ -76,7 +80,7 @@
     .icon-btn:hover {
       color: var(--text);
       border-color: var(--line);
-      background: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.55);
     }
 
     /* メイン表示エリア */
@@ -143,7 +147,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .primary-btn {
@@ -172,25 +176,35 @@
       cursor: not-allowed;
     }
 
-    .copy-btn {
+    .sub-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .text-btn {
       background: transparent;
       border: none;
       color: var(--muted);
       font-family: inherit;
       font-size: 0.85rem;
       letter-spacing: 0.12em;
-      padding: 6px 14px;
+      padding: 6px 12px;
       cursor: pointer;
       transition: color 0.2s;
     }
 
-    .copy-btn:hover:not(:disabled) {
+    .text-btn:hover:not(:disabled) {
       color: var(--text);
     }
 
-    .copy-btn:disabled {
+    .text-btn:disabled {
       opacity: 0.3;
       cursor: default;
+    }
+
+    .text-btn.favorited {
+      color: var(--star);
     }
 
     .hint {
@@ -198,7 +212,7 @@
       color: var(--muted);
       letter-spacing: 0.08em;
       opacity: 0.7;
-      margin-top: 8px;
+      margin-top: 6px;
     }
 
     @media (hover: none) and (pointer: coarse) {
@@ -207,7 +221,7 @@
       }
     }
 
-    /* 設定モーダル */
+    /* モーダル共通 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -227,21 +241,132 @@
     .modal {
       background: var(--surface);
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
+      max-height: 82dvh;
       border-radius: 16px;
-      padding: 28px 24px 24px;
+      padding: 24px 22px 20px;
       border: 1px solid var(--line);
       box-shadow: 0 18px 40px rgba(44, 42, 41, 0.12);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .modal h2 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       color: var(--text);
+    }
+
+    /* タブ */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* リスト表示 */
+    .list-container {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 160px;
+      max-height: 46dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-right: 4px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid #F1ECE4;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .list-word {
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: var(--text);
+      text-align: left;
+      flex: 1;
+      cursor: pointer;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .list-word:hover {
+      opacity: 0.7;
+    }
+
+    .list-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mini-btn:hover {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .mini-btn.star.active {
+      color: var(--star);
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      padding: 40px 12px;
     }
 
     .field {
@@ -285,7 +410,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .modal-right {
@@ -297,7 +422,7 @@
       font-family: inherit;
       font-size: 0.85rem;
       letter-spacing: 0.08em;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 999px;
       cursor: pointer;
       transition: opacity 0.2s, background 0.2s;
@@ -338,6 +463,7 @@
 <body>
 
   <header>
+    <button type="button" class="icon-btn" id="openListBtn">履歴</button>
     <button type="button" class="icon-btn" id="openSettingsBtn">設定</button>
   </header>
 
@@ -349,10 +475,35 @@
 
     <div class="actions">
       <button type="button" class="primary-btn" id="generateBtn">次のお題</button>
-      <button type="button" class="copy-btn" id="copyBtn" disabled>コピー</button>
+      <div class="sub-actions">
+        <button type="button" class="text-btn" id="favBtn" disabled>☆ お気に入り</button>
+        <button type="button" class="text-btn" id="copyBtn" disabled>コピー</button>
+      </div>
       <div class="hint">Spaceキーでも次のお題が出ます</div>
     </div>
   </main>
+
+  <!-- 履歴・お気に入りモーダル -->
+  <div class="modal-backdrop" id="listModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="listModalTitle">
+      <div class="modal-header">
+        <h2 id="listModalTitle">記録</h2>
+        <button type="button" class="btn-ghost" id="closeListBtn">閉じる</button>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabHistory">履歴</button>
+        <button type="button" class="tab-btn" id="tabFavorites">お気に入り</button>
+      </div>
+
+      <div class="list-container" id="listContainer"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-danger" id="clearListBtn">すべて削除</button>
+        <div class="status-toast" id="listStatus"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- 設定モーダル -->
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
@@ -388,7 +539,9 @@
   <script>
     const STORAGE_KEY_API = "odai_gemini_api_key";
     const STORAGE_KEY_HISTORY = "odai_recent_history";
-    const MAX_HISTORY = 15;
+    const STORAGE_KEY_FAVORITES = "odai_favorites";
+    const MAX_AVOID = 15;     // APIに重複回避として渡す件数
+    const MAX_HISTORY = 100;  // 端末に保存する履歴の最大件数
     const MODEL_NAME = "gemini-3.5-flash-lite";
 
     const DIRECTIONS = [
@@ -403,7 +556,19 @@
     const errorMsgEl = document.getElementById("errorMsg");
     const generateBtn = document.getElementById("generateBtn");
     const copyBtn = document.getElementById("copyBtn");
+    const favBtn = document.getElementById("favBtn");
 
+    // 履歴・お気に入りモーダル
+    const listModalBackdrop = document.getElementById("listModalBackdrop");
+    const openListBtn = document.getElementById("openListBtn");
+    const closeListBtn = document.getElementById("closeListBtn");
+    const tabHistory = document.getElementById("tabHistory");
+    const tabFavorites = document.getElementById("tabFavorites");
+    const listContainer = document.getElementById("listContainer");
+    const clearListBtn = document.getElementById("clearListBtn");
+    const listStatus = document.getElementById("listStatus");
+
+    // 設定モーダル
     const modalBackdrop = document.getElementById("modalBackdrop");
     const openSettingsBtn = document.getElementById("openSettingsBtn");
     const closeSettingsBtn = document.getElementById("closeSettingsBtn");
@@ -414,33 +579,74 @@
 
     let currentPrompt = "";
     let isLoading = false;
-    let history = loadHistory();
+    let activeTab = "history";
+    let history = loadArray(STORAGE_KEY_HISTORY).slice(-MAX_HISTORY);
+    let favorites = loadArray(STORAGE_KEY_FAVORITES);
 
-    function loadHistory() {
+    function loadArray(key) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        const raw = localStorage.getItem(key);
         const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed.slice(-MAX_HISTORY) : [];
+        return Array.isArray(parsed) ? parsed.filter((v) => typeof v === "string") : [];
       } catch {
         return [];
       }
     }
 
-    function saveHistory(word) {
+    function saveArray(key, arr) {
+      try {
+        localStorage.setItem(key, JSON.stringify(arr));
+      } catch {}
+    }
+
+    function addHistory(word) {
       history.push(word);
       if (history.length > MAX_HISTORY) {
         history = history.slice(-MAX_HISTORY);
       }
-      try {
-        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
-      } catch {}
+      saveArray(STORAGE_KEY_HISTORY, history);
+    }
+
+    function isFavorite(word) {
+      return favorites.includes(word);
+    }
+
+    function toggleFavorite(word) {
+      if (!word) return;
+      if (isFavorite(word)) {
+        favorites = favorites.filter((w) => w !== word);
+      } else {
+        favorites.unshift(word);
+      }
+      saveArray(STORAGE_KEY_FAVORITES, favorites);
+      updateFavButton();
+      if (listModalBackdrop.classList.contains("open")) {
+        renderList();
+      }
+    }
+
+    function updateFavButton() {
+      if (!currentPrompt) {
+        favBtn.disabled = true;
+        favBtn.textContent = "☆ お気に入り";
+        favBtn.classList.remove("favorited");
+        return;
+      }
+      favBtn.disabled = false;
+      if (isFavorite(currentPrompt)) {
+        favBtn.textContent = "★ お気に入り";
+        favBtn.classList.add("favorited");
+      } else {
+        favBtn.textContent = "☆ お気に入り";
+        favBtn.classList.remove("favorited");
+      }
     }
 
     function getApiKey() {
       return (localStorage.getItem(STORAGE_KEY_API) || "").trim();
     }
 
-    function openModal() {
+    function openSettingsModal() {
       apiKeyInput.value = getApiKey();
       modalStatus.textContent = "";
       modalBackdrop.classList.add("open");
@@ -448,9 +654,89 @@
       setTimeout(() => apiKeyInput.focus(), 50);
     }
 
-    function closeModal() {
+    function closeSettingsModal() {
       modalBackdrop.classList.remove("open");
       modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function openListModal() {
+      listStatus.textContent = "";
+      renderList();
+      listModalBackdrop.classList.add("open");
+      listModalBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeListModal() {
+      listModalBackdrop.classList.remove("open");
+      listModalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function renderList() {
+      listContainer.innerHTML = "";
+      const items = activeTab === "history"
+        ? [...history].reverse()
+        : [...favorites];
+
+      if (items.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = activeTab === "history"
+          ? "まだ履歴はありません。"
+          : "まだお気に入りはありません。";
+        listContainer.appendChild(empty);
+        clearListBtn.style.visibility = "hidden";
+        return;
+      }
+
+      clearListBtn.style.visibility = "visible";
+
+      items.forEach((word) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+
+        const label = document.createElement("span");
+        label.className = "list-word";
+        label.textContent = word;
+        label.title = "タップして画面に表示";
+        label.addEventListener("click", () => {
+          currentPrompt = word;
+          promptTextEl.classList.remove("loading");
+          promptTextEl.textContent = word;
+          copyBtn.disabled = false;
+          updateFavButton();
+          closeListModal();
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "list-actions";
+
+        const starBtn = document.createElement("button");
+        starBtn.type = "button";
+        starBtn.className = "mini-btn star" + (isFavorite(word) ? " active" : "");
+        starBtn.textContent = isFavorite(word) ? "★" : "☆";
+        starBtn.title = isFavorite(word) ? "お気に入り解除" : "お気に入りに追加";
+        starBtn.addEventListener("click", () => toggleFavorite(word));
+
+        const itemCopyBtn = document.createElement("button");
+        itemCopyBtn.type = "button";
+        itemCopyBtn.className = "mini-btn";
+        itemCopyBtn.textContent = "コピー";
+        itemCopyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(word);
+            listStatus.textContent = `「${word}」をコピーしました`;
+            setTimeout(() => { listStatus.textContent = ""; }, 1400);
+          } catch {
+            listStatus.textContent = "コピーに失敗しました";
+          }
+        });
+
+        actions.appendChild(starBtn);
+        actions.appendChild(itemCopyBtn);
+        row.appendChild(label);
+        row.appendChild(actions);
+        listContainer.appendChild(row);
+      });
     }
 
     function sanitizeOutput(text) {
@@ -494,20 +780,22 @@
       const apiKey = getApiKey();
       if (!apiKey) {
         errorMsgEl.textContent = "まずは右上の「設定」からGemini APIキーを保存してください。";
-        openModal();
+        openSettingsModal();
         return;
       }
 
       isLoading = true;
       generateBtn.disabled = true;
       copyBtn.disabled = true;
+      favBtn.disabled = true;
       errorMsgEl.textContent = "";
 
       promptTextEl.classList.add("loading");
       promptTextEl.textContent = "言葉を探しています…";
 
       const direction = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
-      const avoidList = history.length > 0 ? history.join("、") : "なし";
+      const recentAvoid = history.slice(-MAX_AVOID);
+      const avoidList = recentAvoid.length > 0 ? recentAvoid.join("、") : "なし";
 
       const instruction = [
         "あなたは短編小説の書き出しを刺激する言葉の引き出しです。",
@@ -553,7 +841,7 @@
         }
 
         currentPrompt = word;
-        saveHistory(word);
+        addHistory(word);
 
         promptTextEl.classList.remove("loading");
         promptTextEl.classList.add("fade-out");
@@ -565,6 +853,7 @@
         });
 
         copyBtn.disabled = false;
+        updateFavButton();
       } catch (err) {
         promptTextEl.classList.remove("loading");
         promptTextEl.textContent = currentPrompt || "ひとこと";
@@ -572,6 +861,7 @@
         if (currentPrompt) {
           copyBtn.disabled = false;
         }
+        updateFavButton();
       } finally {
         isLoading = false;
         generateBtn.disabled = false;
@@ -595,11 +885,50 @@
     // イベント登録
     generateBtn.addEventListener("click", generatePrompt);
     copyBtn.addEventListener("click", copyPrompt);
+    favBtn.addEventListener("click", () => toggleFavorite(currentPrompt));
 
-    openSettingsBtn.addEventListener("click", openModal);
-    closeSettingsBtn.addEventListener("click", closeModal);
+    // 履歴・お気に入りモーダル
+    openListBtn.addEventListener("click", openListModal);
+    closeListBtn.addEventListener("click", closeListModal);
+    listModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === listModalBackdrop) closeListModal();
+    });
+
+    tabHistory.addEventListener("click", () => {
+      activeTab = "history";
+      tabHistory.classList.add("active");
+      tabFavorites.classList.remove("active");
+      listStatus.textContent = "";
+      renderList();
+    });
+
+    tabFavorites.addEventListener("click", () => {
+      activeTab = "favorites";
+      tabFavorites.classList.add("active");
+      tabHistory.classList.remove("active");
+      listStatus.textContent = "";
+      renderList();
+    });
+
+    clearListBtn.addEventListener("click", () => {
+      if (activeTab === "history") {
+        history = [];
+        saveArray(STORAGE_KEY_HISTORY, history);
+        listStatus.textContent = "履歴を削除しました";
+      } else {
+        favorites = [];
+        saveArray(STORAGE_KEY_FAVORITES, favorites);
+        updateFavButton();
+        listStatus.textContent = "お気に入りを削除しました";
+      }
+      renderList();
+    });
+
+    // 設定モーダル
+    openSettingsBtn.addEventListener("click", openSettingsModal);
+    closeSettingsBtn.addEventListener("click", closeSettingsModal);
     modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeModal();
+      if (e.target === modalBackdrop) closeSettingsModal();
     });
 
     saveKeyBtn.addEventListener("click", () => {
@@ -611,7 +940,7 @@
       localStorage.setItem(STORAGE_KEY_API, value);
       modalStatus.textContent = "保存しました。";
       errorMsgEl.textContent = "";
-      setTimeout(closeModal, 450);
+      setTimeout(closeSettingsModal, 450);
     });
 
     clearKeyBtn.addEventListener("click", () => {
@@ -620,10 +949,14 @@
       modalStatus.textContent = "削除しました。";
     });
 
-    // Spaceキーで次のお題
+    // キーボード操作
     document.addEventListener("keydown", (e) => {
       if (modalBackdrop.classList.contains("open")) {
-        if (e.key === "Escape") closeModal();
+        if (e.key === "Escape") closeSettingsModal();
+        return;
+      }
+      if (listModalBackdrop.classList.contains("open")) {
+        if (e.key === "Escape") closeListModal();
         return;
       }
       if (e.code === "Space" && e.target.tagName !== "BUTTON" && e.target.tagName !== "INPUT") {
