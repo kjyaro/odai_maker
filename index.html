@@ -6,12 +6,12 @@
   <title>ひとことお題メーカー</title>
 
   <!-- PWA設定 -->
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#F9F7F2">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="お題メーカー">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
 
   <!-- 明朝体フォント -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,3 +89,526 @@
       text-align: center;
       gap: 44px;
     }
+
+    .prompt-wrap {
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .prompt-text {
+      font-size: clamp(2.1rem, 6.5vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      line-height: 1.5;
+      color: var(--text);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .prompt-text.loading {
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .prompt-text.fade-out {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .error-msg {
+      font-size: 0.85rem;
+      color: var(--error);
+      letter-spacing: 0.04em;
+      min-height: 1.2em;
+      line-height: 1.6;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ボタン群 */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #F9F7F2;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      padding: 15px 40px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      opacity: 0.88;
+    }
+
+    .primary-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .copy-btn:hover:not(:disabled) {
+      color: var(--text);
+    }
+
+    .copy-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+      margin-top: 8px;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .hint {
+        display: none;
+      }
+    }
+
+    /* 設定モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 42, 41, 0.32);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 28px 24px 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 40px rgba(44, 42, 41, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: #FCFBF8;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+    }
+
+    .field-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost, .btn-danger, .btn-save {
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.2s, background 0.2s;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--error);
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .btn-save {
+      background: var(--accent);
+      border: none;
+      color: #F9F7F2;
+    }
+
+    .btn-ghost:hover, .btn-danger:hover, .btn-save:hover {
+      opacity: 0.82;
+    }
+
+    .status-toast {
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-height: 1.1em;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <button type="button" class="icon-btn" id="openSettingsBtn">設定</button>
+  </header>
+
+  <main>
+    <div class="prompt-wrap">
+      <div id="promptText" class="prompt-text">ひとこと</div>
+      <div id="errorMsg" class="error-msg" role="alert"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary-btn" id="generateBtn">次のお題</button>
+      <button type="button" class="copy-btn" id="copyBtn" disabled>コピー</button>
+      <div class="hint">Spaceキーでも次のお題が出ます</div>
+    </div>
+  </main>
+
+  <!-- 設定モーダル -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">設定</h2>
+
+      <div class="field">
+        <label for="apiKeyInput">Gemini APIキー</label>
+        <input
+          type="password"
+          id="apiKeyInput"
+          placeholder="AIza..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <p class="field-note">
+          入力したキーはこの端末のブラウザ（localStorage）にのみ保存され、外部サーバーへは送信されません。
+        </p>
+      </div>
+
+      <div class="status-toast" id="modalStatus"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-danger" id="clearKeyBtn">削除</button>
+        <div class="modal-right">
+          <button type="button" class="btn-ghost" id="closeSettingsBtn">閉じる</button>
+          <button type="button" class="btn-save" id="saveKeyBtn">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_API = "odai_gemini_api_key";
+    const STORAGE_KEY_HISTORY = "odai_recent_history";
+    const MAX_HISTORY = 15;
+    const MODEL_NAME = "gemini-2.5-flash";
+
+    const DIRECTIONS = [
+      "具体的な名詞1語（身近なモノ、自然物、場所、道具など）",
+      "連体詞・形容詞・短い修飾句の断片（例：『はじめての』『最後の』『見えない』のような続きが書きたくなる表現）",
+      "動詞や状態をあらわす短い言葉（例：『ほどける』『待ちぼうけ』『寄り道』など）",
+      "季節や時間帯、空気感にまつわる短い言葉",
+      "抽象的な概念や感情の断片（少し余韻のある言葉）"
+    ];
+
+    const promptTextEl = document.getElementById("promptText");
+    const errorMsgEl = document.getElementById("errorMsg");
+    const generateBtn = document.getElementById("generateBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const openSettingsBtn = document.getElementById("openSettingsBtn");
+    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+    const apiKeyInput = document.getElementById("apiKeyInput");
+    const saveKeyBtn = document.getElementById("saveKeyBtn");
+    const clearKeyBtn = document.getElementById("clearKeyBtn");
+    const modalStatus = document.getElementById("modalStatus");
+
+    let currentPrompt = "";
+    let isLoading = false;
+    let history = loadHistory();
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed.slice(-MAX_HISTORY) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveHistory(word) {
+      history.push(word);
+      if (history.length > MAX_HISTORY) {
+        history = history.slice(-MAX_HISTORY);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+      } catch {}
+    }
+
+    function getApiKey() {
+      return (localStorage.getItem(STORAGE_KEY_API) || "").trim();
+    }
+
+    function openModal() {
+      apiKeyInput.value = getApiKey();
+      modalStatus.textContent = "";
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => apiKeyInput.focus(), 50);
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function sanitizeOutput(text) {
+      return text
+        .replace(/\r?\n/g, "")
+        .replace(/[「」『』"'“”‘’()（）【】[\]・。、,.!?！？]/g, "")
+        .trim();
+    }
+
+    async function generatePrompt() {
+      if (isLoading) return;
+
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        errorMsgEl.textContent = "まずは右上の「設定」からGemini APIキーを保存してください。";
+        openModal();
+        return;
+      }
+
+      isLoading = true;
+      generateBtn.disabled = true;
+      copyBtn.disabled = true;
+      errorMsgEl.textContent = "";
+
+      promptTextEl.classList.add("loading");
+      promptTextEl.textContent = "言葉を探しています…";
+
+      const direction = DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)];
+      const avoidList = history.length > 0 ? history.join("、") : "なし";
+
+      const instruction = [
+        "あなたは短編小説の書き出しを刺激する言葉の引き出しです。",
+        `今回は「${direction}」の方向性で、お題を1つだけ出してください。`,
+        "条件：",
+        "- 文章にしないこと。",
+        "- 単語1つ、または「はじめての」のような2〜8文字程度の短い断片のみ。",
+        "- カギ括弧や句読点、説明、前置きは一切つけないこと。",
+        `- 直近で出た次の言葉と重複させないこと：${avoidList}`
+      ].join("\n");
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: instruction }] }],
+            generationConfig: {
+              temperature: 1.25,
+              maxOutputTokens: 32
+            }
+          })
+        });
+
+        if (!res.ok) {
+          let detail = `エラー (${res.status})`;
+          try {
+            const errJson = await res.json();
+            if (errJson?.error?.message) {
+              detail = errJson.error.message;
+            }
+          } catch {}
+          throw new Error(detail);
+        }
+
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const word = sanitizeOutput(rawText);
+
+        if (!word) {
+          throw new Error("お題がうまく返ってきませんでした。もう一度試してみてください。");
+        }
+
+        currentPrompt = word;
+        saveHistory(word);
+
+        promptTextEl.classList.remove("loading");
+        promptTextEl.classList.add("fade-out");
+        requestAnimationFrame(() => {
+          promptTextEl.textContent = word;
+          requestAnimationFrame(() => {
+            promptTextEl.classList.remove("fade-out");
+          });
+        });
+
+        copyBtn.disabled = false;
+      } catch (err) {
+        promptTextEl.classList.remove("loading");
+        promptTextEl.textContent = currentPrompt || "ひとこと";
+        errorMsgEl.textContent = err?.message || "通信に失敗しました。キーや接続を確認してください。";
+        if (currentPrompt) {
+          copyBtn.disabled = false;
+        }
+      } finally {
+        isLoading = false;
+        generateBtn.disabled = false;
+      }
+    }
+
+    async function copyPrompt() {
+      if (!currentPrompt) return;
+      try {
+        await navigator.clipboard.writeText(currentPrompt);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "コピーしました";
+        setTimeout(() => {
+          copyBtn.textContent = original;
+        }, 1200);
+      } catch {
+        errorMsgEl.textContent = "コピーに失敗しました。";
+      }
+    }
+
+    // イベント登録
+    generateBtn.addEventListener("click", generatePrompt);
+    copyBtn.addEventListener("click", copyPrompt);
+
+    openSettingsBtn.addEventListener("click", openModal);
+    closeSettingsBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    saveKeyBtn.addEventListener("click", () => {
+      const value = apiKeyInput.value.trim();
+      if (!value) {
+        modalStatus.textContent = "キーを入力してください。";
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_API, value);
+      modalStatus.textContent = "保存しました。";
+      errorMsgEl.textContent = "";
+      setTimeout(closeModal, 450);
+    });
+
+    clearKeyBtn.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY_API);
+      apiKeyInput.value = "";
+      modalStatus.textContent = "削除しました。";
+    });
+
+    // Spaceキーで次のお題
+    document.addEventListener("keydown", (e) => {
+      if (modalBackdrop.classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        return;
+      }
+      if (e.code === "Space" && e.target.tagName !== "BUTTON" && e.target.tagName !== "INPUT") {
+        e.preventDefault();
+        generatePrompt();
+      }
+    });
+
+    // Service Worker登録
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
